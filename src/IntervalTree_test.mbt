@@ -1,13 +1,13 @@
 ///|
 test "new_empty_tree_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   assert_eq(tree.size(), 0)
   assert_eq(tree.is_empty(), true)
 }
 
 ///|
 test "insert_and_find_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   let p1 = tree.insert(@IntervalTree.make_interval(10, 20), "A")
   assert_eq(p1, true)
   assert_eq(tree.size(), 1)
@@ -21,7 +21,7 @@ test "insert_and_find_again" {
 
 ///|
 test "find_overlaps_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -36,7 +36,7 @@ test "find_overlaps_again" {
 
 ///|
 test "find_contained_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(12, 18), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 30), "C"))
@@ -50,7 +50,7 @@ test "find_contained_again" {
 
 ///|
 test "remove_intervals_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Add intervals - modified to use ignore
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -72,7 +72,7 @@ test "remove_intervals_again" {
 
 ///|
 test "clear_tree_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Add intervals - modified to use ignore
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -88,7 +88,7 @@ test "clear_tree_again" {
 
 ///|
 test "each_method_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -107,7 +107,7 @@ test "each_method_again" {
 
 ///|
 test "eachi_method_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -125,7 +125,7 @@ test "eachi_method_again" {
 
 ///|
 test "to_array_method_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   let array = tree.to_array()
@@ -158,7 +158,7 @@ test "from_array_constructor_again" {
 
 ///|
 test "op_get_method_again" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -190,12 +190,12 @@ test "op_get_method_again" {
 ///|
 test "different_value_types_again" {
   // Test with Float values
-  let float_tree : T[Float, String] = @IntervalTree.new()
+  let float_tree : @IntervalTree.T[Float, String] = @IntervalTree.new()
   ignore(float_tree.insert(@IntervalTree.make_interval(10.5, 20.5), "A"))
   assert_eq(float_tree.size(), 1)
 
   // Test with String values
-  let string_tree : T[String, Int] = @IntervalTree.new()
+  let string_tree : @IntervalTree.T[String, Int] = @IntervalTree.new()
   ignore(string_tree.insert(@IntervalTree.make_interval("a", "z"), 1))
   assert_eq(string_tree.size(), 1)
   assert_eq(string_tree.contains(@IntervalTree.make_interval("a", "z")), true)
@@ -203,14 +203,14 @@ test "different_value_types_again" {
 
 ///|
 test "new_empty_tree" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   assert_eq(tree.size(), 0)
   assert_eq(tree.is_empty(), true)
 }
 
 ///|
 test "insert_and_find" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   let p1 = tree.insert(@IntervalTree.make_interval(10, 20), "A")
   assert_eq(p1, true)
   assert_eq(tree.size(), 1)
@@ -224,7 +224,7 @@ test "insert_and_find" {
 
 ///|
 test "find_overlaps" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Add several intervals
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -245,7 +245,7 @@ test "find_overlaps" {
 
 ///|
 test "find_contained" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Modified to use ignore
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -263,7 +263,7 @@ test "find_contained" {
 
 ///|
 test "remove_intervals" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Add intervals - modified to use ignore
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -285,7 +285,7 @@ test "remove_intervals" {
 
 ///|
 test "clear_tree" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
 
   // Add intervals - modified to use ignore
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
@@ -301,7 +301,7 @@ test "clear_tree" {
 
 ///|
 test "each_method" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -320,7 +320,7 @@ test "each_method" {
 
 ///|
 test "eachi_method" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -338,7 +338,7 @@ test "eachi_method" {
 
 ///|
 test "to_array_method" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   let array = tree.to_array()
@@ -371,7 +371,7 @@ test "from_array_constructor" {
 
 ///|
 test "op_get_method" {
-  let tree : T[Int, String] = @IntervalTree.new()
+  let tree : @IntervalTree.T[Int, String] = @IntervalTree.new()
   ignore(tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   ignore(tree.insert(@IntervalTree.make_interval(15, 25), "B"))
   ignore(tree.insert(@IntervalTree.make_interval(5, 15), "C"))
@@ -403,12 +403,12 @@ test "op_get_method" {
 ///|
 test "different_value_types" {
   // Test with Float values
-  let float_tree : T[Float, String] = @IntervalTree.new()
+  let float_tree : @IntervalTree.T[Float, String] = @IntervalTree.new()
   ignore(float_tree.insert(@IntervalTree.make_interval(10.5, 20.5), "A"))
   assert_eq(float_tree.size(), 1)
 
   // Test with String values
-  let string_tree : T[String, Int] = @IntervalTree.new()
+  let string_tree : @IntervalTree.T[String, Int] = @IntervalTree.new()
   ignore(string_tree.insert(@IntervalTree.make_interval("a", "z"), 1))
   assert_eq(string_tree.size(), 1)
   assert_eq(string_tree.contains(@IntervalTree.make_interval("a", "z")), true)
@@ -418,7 +418,7 @@ test "different_value_types" {
 test "test_different_interval_types" {
   // Test open intervals
   let open_option = @IntervalTree.open_options()
-  let open_tree : T[Int, String] = @IntervalTree.new_with_options(open_option)
+  let open_tree : @IntervalTree.T[Int, String] = @IntervalTree.new_with_options(open_option)
   ignore(open_tree.insert(@IntervalTree.make_interval(10, 20), "A"))
   let open_query = @IntervalTree.make_interval(20, 30)
   let open_results = open_tree.find_overlaps(open_query)
@@ -426,7 +426,7 @@ test "test_different_interval_types" {
 
   // Test closed intervals
   let closed_option = @IntervalTree.closed_options()
-  let closed_tree : T[Int, String] = @IntervalTree.new_with_options(
+  let closed_tree : @IntervalTree.T[Int, String] = @IntervalTree.new_with_options(
     closed_option,
   )
   ignore(closed_tree.insert(@IntervalTree.make_interval(10, 20), "A"))
