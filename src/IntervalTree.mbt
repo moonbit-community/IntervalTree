@@ -785,7 +785,8 @@ pub fn[V, D] T::eachi(
 
 ///|
 /// Implement index access for interval tree
-pub fn[V, D] T::op_get(self : T[V, D], index : Int) -> IntervalMatch[V, D] {
+#alias("_[_]")
+pub fn[V, D] T::at(self : T[V, D], index : Int) -> IntervalMatch[V, D] {
   let mut result = None
   let mut current_idx = 0
   self.each(fn(interval, data) {
